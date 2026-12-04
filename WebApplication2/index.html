@@ -1,0 +1,349 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Аналитика продаж и маржи</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            flex: 1;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            margin-top: 25px;
+            color: #333;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: white;
+        }
+
+            input:focus, select:focus {
+                border-color: #007bff;
+                outline: none;
+            }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+        }
+
+            .form-row .form-group {
+                flex: 1;
+            }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .btn-add {
+            background-color: #007bff;
+        }
+
+            .btn-add:hover {
+                background-color: #0056b3;
+            }
+
+        .btn-upload {
+            background-color: #6c757d;
+            margin-top: 5px;
+        }
+
+            .btn-upload:hover {
+                background-color: #5a6268;
+            }
+
+        .btn-chart {
+            background-color: #28a745;
+            margin-top: 10px;
+        }
+
+            .btn-chart:hover {
+                background-color: #218838;
+            }
+
+        #status {
+            color: #28a745;
+            font-weight: bold;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        #excelStatus {
+            font-weight: bold;
+            margin-top: 5px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 10px;
+        }
+
+            .filter-row .form-group {
+                flex: 1;
+            }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="panel">
+            <h2>Добавить данные о продаже</h2>
+
+            <div class="form-group">
+                <label for="category">Категория:</label>
+                <input type="text" id="category" placeholder="Например: Одежда" value="Одежда">
+            </div>
+
+            <div class="form-group">
+                <label for="productName">Название товара:</label>
+                <input type="text" id="productName" placeholder="Например: Куртка" value="Куртка">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="salePrice">Цена продажи (руб.):</label>
+                    <input type="number" id="salePrice" placeholder="5000" value="5000">
+                </div>
+                <div class="form-group">
+                    <label for="costPrice">Себестоимость (руб.):</label>
+                    <input type="number" id="costPrice" placeholder="3000" value="3000">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="quantity">Количество (шт.):</label>
+                    <input type="number" id="quantity" placeholder="10" value="10">
+                </div>
+                <div class="form-group">
+                    <label for="expenses">Прочие расходы (руб.):</label>
+                    <input type="number" id="expenses" placeholder="Аренда, реклама" value="5000">
+                </div>
+            </div>
+
+            <button class="btn-add" onclick="addRecord()">Добавить запись</button>
+            <p id="status"></p>
+
+            <hr style="margin: 25px 0; border: 0; border-top: 1px solid #eee;">
+
+            <h3>Загрузка из Excel</h3>
+            <p style="font-size: 12px; color: #888;">Формат колонок: Месяц, Категория, Товар, Цена продажи, Себестоимость, Количество, Расходы</p>
+            <div class="form-group">
+                <input type="file" id="excelFile" accept=".xlsx" style="border: 1px solid #007bff; padding: 8px;">
+            </div>
+            <button class="btn-upload" onclick="uploadExcel()">Загрузить Excel</button>
+            <p id="excelStatus"></p>
+
+            <hr style="margin: 25px 0; border: 0; border-top: 1px solid #eee;">
+
+            <h3>Выбор периода для графика</h3>
+            <p style="font-size: 12px; color: #888; margin-top: 0;">При добавлении товар будет привязан к выбранному месяцу «С месяца».</p>
+            <div class="filter-row">
+                <div class="form-group">
+                    <label>С месяца:</label>
+                    <select id="startMonth">
+                        <option value="1">Январь</option>
+                        <option value="2">Февраль</option>
+                        <option value="3">Март</option>
+                        <option value="4">Апрель</option>
+                        <option value="5">Май</option>
+                        <option value="6">Июнь</option>
+                        <option value="7">Июль</option>
+                        <option value="8">Август</option>
+                        <option value="9">Сентябрь</option>
+                        <option value="10">Октябрь</option>
+                        <option value="11">Ноябрь</option>
+                        <option value="12">Декабрь</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>По месяц:</label>
+                    <select id="endMonth">
+                        <option value="1">Январь</option>
+                        <option value="2">Февраль</option>
+                        <option value="3">Март</option>
+                        <option value="4">Апрель</option>
+                        <option value="5">Май</option>
+                        <option value="6">Июнь</option>
+                        <option value="7">Июль</option>
+                        <option value="8">Август</option>
+                        <option value="9">Сентябрь</option>
+                        <option value="10">Октябрь</option>
+                        <option value="11">Ноябрь</option>
+                        <option value="12" selected>Декабрь</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn-chart" onclick="loadChart()">Построить график за период</button>
+        </div>
+
+        <div class="panel">
+            <h2>Финансовый анализ</h2>
+            <p style="font-size: 14px; color: #666;">Синяя линия — выручка. Оранжевая — затраты (закупка + расходы). Зеленая — чистая маржа.</p>
+            <img id="chartImg" src="" alt="График появится здесь после добавления данных">
+        </div>
+    </div>
+
+    <script>
+        const apiUrl = '/api/sales';
+        const monthNames = ["", "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+
+        async function addRecord() {
+            const monthIndex = parseInt(document.getElementById('startMonth').value);
+            const month = monthNames[monthIndex];
+
+            const category = document.getElementById('category').value;
+            const productName = document.getElementById('productName').value;
+            const salePrice = parseFloat(document.getElementById('salePrice').value);
+            const costPrice = parseFloat(document.getElementById('costPrice').value);
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const expenses = parseFloat(document.getElementById('expenses').value);
+
+            if (!category || !productName || isNaN(salePrice) || isNaN(costPrice) || isNaN(quantity) || isNaN(expenses)) {
+                document.getElementById('status').style.color = "red";
+                document.getElementById('status').innerText = "Пожалуйста, заполните все поля!";
+                return;
+            }
+
+            const record = { month, category, productName, salePrice, costPrice, quantity, expenses };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(record)
+                });
+
+                if (response.ok) {
+                    document.getElementById('status').style.color = "#28a745";
+                    document.getElementById('status').innerText = `Товар "${productName}" за ${month} добавлен!`;
+                    loadChart();
+                } else {
+                    document.getElementById('status').style.color = "red";
+                    document.getElementById('status').innerText = "Ошибка при добавлении";
+                }
+            } catch (error) {
+                console.error('Ошибка:', error);
+                document.getElementById('status').innerText = "Ошибка сети";
+            }
+        }
+
+        async function uploadExcel() {
+            const fileInput = document.getElementById('excelFile');
+            const status = document.getElementById('excelStatus');
+
+            if (fileInput.files.length === 0) {
+                status.style.color = "red";
+                status.innerText = "Пожалуйста, выберите файл!";
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("file", fileInput.files[0]);
+
+            try {
+                status.style.color = "#007bff";
+                status.innerText = "Загрузка и обработка...";
+
+                const response = await fetch(apiUrl + '/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    status.style.color = "#28a745";
+                    status.innerText = result.message;
+                    loadChart();
+                    fileInput.value = "";
+                } else {
+                    status.style.color = "red";
+                    status.innerText = result.message || "Ошибка загрузки";
+                }
+            } catch (error) {
+                console.error(error);
+                status.style.color = "red";
+                status.innerText = "Ошибка сети при загрузке файла";
+            }
+        }
+
+        function loadChart() {
+            const start = document.getElementById('startMonth').value;
+            const end = document.getElementById('endMonth').value;
+
+            if (parseInt(start) > parseInt(end)) {
+                alert("Начальный месяц не может быть позже конечного!");
+                return;
+            }
+
+            const img = document.getElementById('chartImg');
+            img.src = `${apiUrl}/chart?startMonth=${start}&endMonth=${end}&t=${new Date().getTime()}`;
+        }
+    </script>
+
+</body>
+</html>

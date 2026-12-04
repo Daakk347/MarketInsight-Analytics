@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Элементы решения/">
+    <File Path=".dockerignore" />
+    <File Path="Dockerfile.chart" />
+    <File Path="Dockerfile.main" />
+  </Folder>
+  <Project Path="WebApplication2/WebApplication2.csproj" />
+  <Project Path="WebApplication3/WebApplication3/WebApplication3.csproj" />
+</Solution>

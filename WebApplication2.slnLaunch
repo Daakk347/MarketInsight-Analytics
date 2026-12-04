@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Новый профиль",
+    "Projects": [
+      {
+        "Path": "WebApplication2\\WebApplication2.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "..\\WebApplication3\\WebApplication3\\WebApplication3.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
