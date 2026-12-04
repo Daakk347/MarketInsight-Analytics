@@ -1,7 +1,9 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 COPY . .
-RUN dotnet publish "WebApplication3/WebApplication3.csproj" -c Release -o /app/publish /p:UseAppHost=false
+RUN PROJ=$(find /src -name "WebApplication3.csproj" -not -path "*/obj/*" | head -n 1) \
+    && echo "FOUND PROJECT: $PROJ" \
+    && dotnet publish "$PROJ" -c Release -o /app/publish /p:UseAppHost=false
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
