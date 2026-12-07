@@ -22,8 +22,8 @@ namespace WebApplication2.Controllers
             _chartService = chartService;
         }
 
-        [HttpGet("api/sales")]
-        public IEnumerable<SaleRecord> Get() => _records;
+        [HttpGet("index")]
+        public IActionResult GetHtml()
 
         [HttpPost("api/sales")]
         public IActionResult Post([FromBody] SaleRecord record)
