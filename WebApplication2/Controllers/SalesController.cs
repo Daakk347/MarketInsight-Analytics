@@ -22,8 +22,12 @@ namespace WebApplication2.Controllers
             _chartService = chartService;
         }
 
-        [HttpGet("index")]
+            [HttpGet("index")]
         public IActionResult GetHtml()
+        {
+            var html = "<!DOCTYPE html><html lang='ru'><head><meta charset='utf-8'><title>MarketInsight ChartAPI</title></head><body style='font-family:Segoe UI,Arial;background:#0b1220;color:#e2e8f0;padding:40px'><h1>MarketInsight ChartAPI</h1><p>Сервис работает. Swagger: <a style='color:#22d3ee' href='/swagger'>/swagger</a></p></body></html>";
+            return Content(html, "text/html; charset=utf-8");
+        }
 
         [HttpPost("api/sales")]
         public IActionResult Post([FromBody] SaleRecord record)
