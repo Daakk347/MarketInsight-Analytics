@@ -106,19 +106,5 @@ namespace WebApplication2.Controllers
             var imageBytes = _chartService.GenerateChart(_records, startMonth, endMonth);
             return File(imageBytes, "image/png");
         }
-
-        [HttpGet("/")]
-        public IActionResult GetHtml()
-        {
-            Response.Headers.Append("Cache-Control", "no-cache, no-store, must-revalidate");
-            Response.Headers.Append("Pragma", "no-cache");
-            Response.Headers.Append("Expires", "0");
-
-            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "index.html");
-            if (!System.IO.File.Exists(filePath))
-                return Content("Ошибка: Файл index.html не найден в корне проекта!");
-
-            return Content(System.IO.File.ReadAllText(filePath), "text/html");
-        }
     }
 }
