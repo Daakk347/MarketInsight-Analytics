@@ -1,4 +1,4 @@
-﻿// WebApplication3/Controllers/AnalyticsController.cs
+// WebApplication3/Controllers/AnalyticsController.cs
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
@@ -885,5 +885,4 @@ footer{ color:var(--dim); font-size:12px; margin-top:10px; text-align:center }
         }
     }
 }
-    }
 }
