@@ -32,9 +32,10 @@
 POST /api/Analytics/calculate
 ```json
 [
-  { "month": "2024-01", "productName": "Чехол", "category": "Электроника",
-    "quantity": 100, "salePriceRub": 500, "purchasePriceForeign": 20,
-    "currencyRateAtPurchase": 12.5 }
+  { "month": "2024-01", "productName": "Чехол", "category": "Электроника", "quantity": 100, "salePriceRub": 500, "purchasePriceForeign": 20, "currencyRateAtPurchase": 12.5 },
+  { "month": "2024-02", "productName": "Чехол", "category": "Электроника", "quantity": 120, "salePriceRub": 500, "purchasePriceForeign": 20, "currencyRateAtPurchase": 13.0 },
+  { "month": "2024-03", "productName": "Чехол", "category": "Электроника", "quantity": 90,  "salePriceRub": 500, "purchasePriceForeign": 20, "currencyRateAtPurchase": 13.5 },
+  { "month": "2024-04", "productName": "Чехол", "category": "Электроника", "quantity": 150, "salePriceRub": 500, "purchasePriceForeign": 20, "currencyRateAtPurchase": 14.0 }
 ]
 Логика: выручка = количество × цена продажи; себестоимость = количество × цена закупки × курс;
 валютные потери = разница курсов (+15%) × объём закупки; прибыль = выручка − себестоимость − потери.
